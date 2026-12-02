@@ -1,0 +1,43 @@
+*.iml
+.gradle
+/local.properties
+
+# Signing -- never commit real keystores
+*.jks
+*.keystore
+keystore.properties
+# Android Studio / IntelliJ IDEA settings
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Local test photos and videos, never committed
+/testmedia/
+
+# Kotlin compiler session files (created by Kotlin 2.x builds)
+.kotlin/
+
+# Built apps and crash dumps, never commit these
+*.apk
+*.aab
+*.hprof
+
+# Windows and log noise
+Thumbs.db
+*.log
+
+# Personal settings of AI coding tools
+.claude/settings.local.json
+
+# Project docs
+/docs/
+.github/*.md
+
+# Local commit queue
+commit_queue.ps1
+
+AGENTS.md

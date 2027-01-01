@@ -15,6 +15,8 @@ import com.trippool.app.ui.triplist.TripListScreen
 @Composable
 fun TripPoolNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
+    // navigateUp does nothing harmful if Back is tapped twice quickly.
+    val goBack: () -> Unit = { navController.navigateUp() }
 
     NavHost(
         navController = navController,
@@ -29,14 +31,14 @@ fun TripPoolNavHost(modifier: Modifier = Modifier) {
             )
         }
         composable<CreateTripRoute> {
-            CreateTripScreen()
+            CreateTripScreen(onBack = goBack)
         }
         composable<JoinTripRoute> {
-            JoinTripScreen()
+            JoinTripScreen(onBack = goBack)
         }
         composable<TripRoute> { backStackEntry ->
             val route = backStackEntry.toRoute<TripRoute>()
-            TripScreen(tripId = route.tripId)
+            TripScreen(tripId = route.tripId, onBack = goBack)
         }
     }
 }
